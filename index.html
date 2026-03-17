@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Bus | College Live Bus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🚌</span> CollegeBus
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Track Bus</a>
+            <a href="driver.html">Driver Mode</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="card">
+            <div class="bus-selector">
+                <label class="info-label" for="busSelect">Select Bus to Track</label>
+                <select id="busSelect">
+                    <option value="bus1">75 Boys</option>
+                    <option value="bus2">Bus 2 (Route B)</option>
+                    <option value="bus3">Bus 3 (Route C)</option>
+                </select>
+            </div>
+
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <p class="info-label">Current Status</p>
+                    <p id="busStatus" class="info-value">Waiting...</p>
+                </div>
+                <div class="info-item">
+                    <p class="info-label">Speed</p>
+                    <p id="busSpeed" class="info-value">0 km/h</p>
+                </div>
+                <div class="info-item">
+                    <p class="info-label">Distance from You</p>
+                    <p id="userDistance" class="info-value">Calculating...</p>
+                </div>
+                <div class="info-item">
+                    <p class="info-label">Last Updated</p>
+                    <p id="lastUpdated" class="info-value">--:--</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="notificationArea"></div>
+    </main>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- App Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Mode | College Live Bus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🚌</span> CollegeBus
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Track Bus</a>
+            <a href="driver.html" class="active">Driver Mode</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="driver-controls card">
+            <h1 style="margin-bottom: 0.5rem;">Driver Panel</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Start sharing your location to help students track the bus in real-time.</p>
+
+            <div class="bus-selector" style="text-align: left;">
+                <label class="info-label" for="driverBusSelect">You are driving:</label>
+                <select id="driverBusSelect">
+                    <option value="bus1">Bus 1 (Route A)</option>
+                    <option value="bus2">Bus 2 (Route B)</option>
+                    <option value="bus3">Bus 3 (Route C)</option>
+                </select>
+            </div>
+
+            <div class="bus-selector" style="text-align: left;">
+                <label class="info-label" for="driverBusPassword">Bus Password</label>
+                <input id="driverBusPassword" type="password" placeholder="Enter password for selected bus" autocomplete="off">
+            </div>
+
+            <div id="driverStatusBadge" class="status-badge status-offline">
+                <span class="dot">●</span> Offline
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <p class="info-label">Current Lat</p>
+                    <p id="latDisplay" class="info-value">--.----</p>
+                </div>
+                <div class="info-item">
+                    <p class="info-label">Current Lng</p>
+                    <p id="lngDisplay" class="info-value">--.----</p>
+                </div>
+            </div>
+
+            <button id="toggleTracking" class="btn btn-primary">Start Sharing Location</button>
+            
+            <p id="trackingError" style="color: var(--danger); font-size: 0.875rem; margin-top: 1rem; display: none;"></p>
+        </div>
+    </main>
+
+    <!-- App Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
